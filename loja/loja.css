@@ -238,10 +238,53 @@ dialog::backdrop { background: rgba(28, 25, 21, .58); }
 #ficha-nome { font-family: var(--serif); font-weight: 560; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.03em; line-height: 1.05; margin: 8px 48px 0 0; }
 .ficha-preco { font-family: var(--serif); font-size: 2rem; margin: 12px 0; }
 .ficha-estado { color: var(--muted); margin: 0 0 16px; }
-.btn-anuncio {
+.btn-primary, .btn-add {
   display: inline-block; background: var(--ink); color: var(--paper);
-  text-decoration: none; border-radius: 999px; padding: 12px 18px; font-weight: 600;
+  border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 600; cursor: pointer;
 }
+.btn-add { padding: 8px 12px; font-size: .86rem; }
+.card-actions { padding: 0 14px 8px; }
+.qty { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; }
+.qty button {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; cursor: pointer;
+}
+.linkish { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; text-decoration: underline; }
+#cart {
+  width: min(440px, 100vw); height: 100vh; max-height: 100vh;
+  margin: 0 0 0 auto; border-radius: 0;
+}
+#cart[open] { display: flex; flex-direction: column; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 18px 0; }
+.cart-head h2 { font-family: var(--serif); font-weight: 560; margin: 0; }
+#cart .fechar { position: static; }
+#cart-body { padding: 12px 18px 22px; overflow: auto; }
+.cart-empty { color: var(--muted); }
+.cart-line { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cart-line img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; grid-row: span 2; }
+.cart-line strong { display: block; font-size: .92rem; }
+.cart-line span { color: var(--muted); font-size: .85rem; }
+.cart-line .qty { margin: 0; }
+.cart-line .linkish { justify-self: start; font-size: .8rem; margin-top: 6px; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.15rem; margin: 16px 0; }
+.cart-total b { font-family: var(--serif); font-weight: 560; }
+#cart .btn-primary { width: 100%; }
+body.checking-out .abertura,
+body.checking-out .vitrine,
+body.checking-out .controlos,
+body.checking-out #catalogo,
+body.checking-out #vazio { display: none !important; }
+.checkout-wrap { max-width: 720px; margin: 0 auto; padding: 28px 4vw 56px; }
+.checkout-wrap h2 { font-family: var(--serif); font-weight: 560; font-size: 2.2rem; margin: 12px 0 18px; }
+#checkout-form, .form-row { display: grid; gap: 12px; }
+.form-row { grid-template-columns: 1fr 1fr; }
+#checkout-form label { display: flex; flex-direction: column; gap: 6px; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+#checkout-form input { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--ink); }
+.checkout-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+.order-lines { list-style: none; padding: 0; margin: 0; }
+.order-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.order-address { white-space: normal; line-height: 1.5; }
+.order-code { letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-size: .8rem; font-weight: 600; }
 .ficha-downloads { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 18px; }
 .ficha .coracao { position: static; margin-top: 16px; width: auto; height: auto; border-radius: 999px; padding: 8px 12px; border: 1px solid var(--line); }
 
@@ -251,6 +294,7 @@ dialog::backdrop { background: rgba(28, 25, 21, .58); }
   .abertura, .ficha { grid-template-columns: 1fr; }
   .vitrine { grid-template-columns: 1fr 1fr; }
   .ficha-foto { height: 46vh; }
+  .form-row { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
