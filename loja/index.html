@@ -1,70 +1,120 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1c1915">
-<title>Oficina — Sérgio F</title>
+<title>Object House</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,520;0,9..144,640;1,9..144,520&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="loja.css">
 </head>
 <body>
-<a class="saltar" href="#catalogo">Saltar para os artigos</a>
+<a class="saltar" href="#catalogo">Skip to products</a>
 <header class="topo">
   <a class="marca" href="#topo">
-    <span class="monograma" aria-hidden="true">Of</span>
+    <span class="monograma" aria-hidden="true">Ob</span>
     <span class="marca-texto">
-      <strong>Oficina</strong>
-      <small>Sérgio F</small>
+      <strong>Object House</strong>
+      <small>Home objects</small>
     </span>
   </a>
   <form class="busca" role="search" id="form-pesquisa">
-    <label class="sr" for="pesquisa">Pesquisar por nome ou categoria</label>
-    <input id="pesquisa" type="search" placeholder="Pesquisar por nome ou categoria" autocomplete="off">
+    <label class="sr" for="pesquisa">Search by name or category</label>
+    <input id="pesquisa" type="search" placeholder="Search by name or category" autocomplete="off">
   </form>
-  <button id="btn-favoritos" class="btn-fav" type="button" aria-pressed="false">Favoritos <span id="n-fav">0</span></button>
+  <button id="btn-cart" class="btn-fav" type="button">Cart <span id="n-cart">0</span></button>
 </header>
 
 <section class="abertura" id="topo">
   <div class="abertura-texto">
-    <p class="olho">Oficina de Sérgio F</p>
-    <h1>Objetos para usar e para pôr à vista.</h1>
-    <p class="lead">Esculturas, organizadores e peças de casa. Abre a ficha, vê as fotos e segue para o anúncio.</p>
+    <p class="olho">Object House</p>
+    <h1>Objects to use, and to leave on display.</h1>
+    <p class="lead">Sculptures, organizers and pieces for the house. Open a product, choose a quantity and place the order here.</p>
   </div>
-  <div class="numeros" aria-label="A loja em números">
-    <div><b>301</b><span>artigos</span></div>
-    <div><b>77</b><span>categorias</span></div>
-    <div><b id="contagem">301</b><span>à mostra</span></div>
+  <div class="numeros" aria-label="The shop in numbers">
+    <div><b>301</b><span>pieces</span></div>
+    <div><b>77</b><span>categories</span></div>
+    <div><b id="contagem">301</b><span>showing</span></div>
   </div>
 </section>
 
 <div class="vitrine" id="vitrine"></div>
 
 <div class="controlos">
-  <label>Categoria
+  <label>Category
     <select id="filtro-categoria">
-      <option value="">Todas as categorias</option>
+      <option value="">All categories</option>
     </select>
   </label>
-  <label>Ordenar
+  <label>Sort
     <select id="ordenar">
-      <option value="destaque">Destaque</option>
-      <option value="preco-asc">Preço: menor primeiro</option>
-      <option value="preco-desc">Preço: maior primeiro</option>
-      <option value="nome">Nome</option>
+      <option value="destaque">Featured</option>
+      <option value="preco-asc">Price: low to high</option>
+      <option value="preco-desc">Price: high to low</option>
+      <option value="nome">Name</option>
     </select>
   </label>
 </div>
 
-<p id="vazio" hidden>Nenhum artigo</p>
+<p id="vazio" hidden>No items found</p>
 <main id="catalogo"></main>
 
+<section id="checkout" hidden>
+  <div class="checkout-wrap">
+    <button type="button" class="linkish" id="checkout-back">Back to shop</button>
+    <div id="checkout-form-wrap">
+      <h2>Delivery</h2>
+      <form id="checkout-form">
+        <label>Full name
+          <input name="fullName" autocomplete="name" required>
+        </label>
+        <label>Address
+          <input name="address" autocomplete="street-address" required>
+        </label>
+        <div class="form-row">
+          <label>City
+            <input name="city" autocomplete="address-level2" required>
+          </label>
+          <label>Postal code
+            <input name="postal" autocomplete="postal-code" required>
+          </label>
+        </div>
+        <label>Country
+          <input name="country" autocomplete="country-name" required>
+        </label>
+        <button class="btn-primary" type="submit">Continue to review</button>
+      </form>
+    </div>
+    <div id="checkout-review" hidden>
+      <h2>Review</h2>
+      <div id="review-body"></div>
+      <div class="checkout-actions">
+        <button type="button" class="linkish" id="review-back">Back</button>
+        <button type="button" class="btn-primary" id="place-order">Place order</button>
+      </div>
+    </div>
+    <div id="checkout-done" hidden>
+      <h2 id="done-title">Order</h2>
+      <div id="done-body"></div>
+      <button type="button" class="btn-primary" id="done-back">Back to shop</button>
+    </div>
+  </div>
+</section>
+
 <footer class="rodape">
-  <span>Oficina · Sérgio F</span>
-  <span id="rodape-contagem">301 artigos</span>
+  <span>Object House</span>
+  <span id="rodape-contagem">301 pieces</span>
 </footer>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">Cart</h2>
+    <button class="fechar" type="button" data-fechar-cart aria-label="Close">×</button>
+  </div>
+  <div id="cart-body"></div>
+</dialog>
 
 <dialog id="ficha" aria-labelledby="ficha-nome">
   <div id="ficha-corpo"></div>
